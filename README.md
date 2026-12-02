@@ -28,10 +28,12 @@ same protocol:
 
 | Client | Repository |
 |---|---|
+| Rust (server + client) | this crate |
 | Unity (C#) | [com.alirezapkg.magicws](https://github.com/alirezapkg/com.alirezapkg.magicws) |
-| Rust | this crate |
+| Android (Kotlin) | [magic-ws-android](https://github.com/alirezapkg/magic-ws-android) |
+| Web (TypeScript) | [magic-ws-web](https://github.com/alirezapkg/magic-ws-web) |
 
-A Unity project and a MagicWS server interoperate without any translation
+Any MagicWS client and a MagicWS server interoperate without any translation
 layer: same `0x01` version byte, same `[u32 BE event id][payload]` framing, and
 the same FNV-1a event ids. See [Protocol](#protocol) for the details.
 
@@ -491,14 +493,15 @@ let custom = Event::from_parts(0xdead_beef, "my_event");
 
 ### Compatibility
 
-| | Rust | Go | Unity |
-|---|---|---|---|
-| Version byte | `0x01` | `0x01` | `0x01` |
-| Frame | `[u32 BE][payload]` | same | same |
-| Hash | FNV-1a 32 | same | same |
+| | Rust | Go | Unity | Android | Web |
+|---|---|---|---|---|---|
+| Version byte | `0x01` | `0x01` | `0x01` | `0x01` | `0x01` |
+| Frame | `[u32 BE][payload]` | same | same | same | same |
+| Hash | FNV-1a 32 | same | same | same | same |
 
-The Unity client lives in
-[com.alirezapkg.magicws](https://github.com/alirezapkg/com.alirezapkg.magicws).
+Client repositories: [Unity](https://github.com/alirezapkg/com.alirezapkg.magicws),
+[Android](https://github.com/alirezapkg/magic-ws-android),
+[Web](https://github.com/alirezapkg/magic-ws-web).
 
 ## Performance
 
